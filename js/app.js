@@ -168,13 +168,15 @@
   window.SBbuildMessage = buildMessage; // for tests
 
   /* ---------- rendering ---------- */
+  let painted = false; // after the first paint, redrawn cards show at once (no fade on every add)
+  const RV = () => (painted ? "reveal in" : "reveal");
   function cardHTML(it, big) {
     const n = it[lang];
     const s = sel[it.id] || 0, p = it.opts ? it.opts[s].price : it.price;
     const price = p != null ? money(p) : `<em title="${t("price_tbc")}">$ —*</em>`;
     const opts = it.opts ? `<div class="opts" role="radiogroup">${it.opts.map((o, i) => `<button role="radio" aria-checked="${i === s}" class="${i === s ? "on" : ""}" data-opt="${it.id}:${i}">${o[lang]}</button>`).join("")}</div>` : "";
     const img = it.img ? `<div class="card-img"><img src="${it.img}" alt="${n[0]}" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>` : `<div class="card-img noimg"><img src="img/logo.png" alt="" class="ph-logo"></div>`;
-    return `<article class="card ${big ? "card-big" : ""} reveal" data-id="${it.id}">
+    return `<article class="card ${big ? "card-big" : ""} ${RV()}" data-id="${it.id}">
       ${img}
       <div class="card-body">
         <h3>${n[0]}</h3><p>${n[1]}</p>${opts}
@@ -191,7 +193,7 @@
     if (menu) {
       menu.innerHTML = D.categories.map((c) => {
         const items = D.menu.filter((m) => m.cat === c.id);
-        return `<section class="cat" id="cat-${c.id}"><h2 class="cat-title reveal"><span>${L(c)}</span><small>${items.length}</small></h2>
+        return `<section class="cat" id="cat-${c.id}"><h2 class="cat-title ${RV()}"><span>${L(c)}</span><small>${items.length}</small></h2>
           <div class="grid">${items.map((m) => cardHTML(m)).join("")}</div></section>`;
       }).join("");
     }
@@ -201,7 +203,7 @@
     const tm = $("#table-list");
     if (tm) {
       const pr = (p) => (p != null ? money(p) : "$ —*");
-      tm.innerHTML = D.categories.map((c) => `<section class="tcat reveal"><h2>${L(c)}</h2>` + D.menu.filter((m) => m.cat === c.id).map((m) => `
+      tm.innerHTML = D.categories.map((c) => `<section class="tcat ${RV()}"><h2>${L(c)}</h2>` + D.menu.filter((m) => m.cat === c.id).map((m) => `
         <div class="trow"><div class="tname"><b>${m[lang][0]}</b><small>${m[lang][1]}</small></div>
         ${m.opts ? `<ul class="tprices">${m.opts.map((o) => `<li><span>${o[lang]}</span><b>${pr(o.price)}</b></li>`).join("")}</ul>` : `<b class="tprice">${pr(m.price)}</b>`}</div>`).join("") + `</section>`).join("");
     }
@@ -247,6 +249,7 @@
     const tl = $("#table-no"); if (tl) { tl.textContent = table; $("#table-tag").hidden = !table; }
     if (window.SBsync) window.SBsync();
     observe();
+    painted = true;
   }
 
   /* ---------- events ---------- */
