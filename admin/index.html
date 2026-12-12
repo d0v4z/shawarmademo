@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Admin · Shawarma Beirut</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../js/data.js"></script>
+<script>
+/* Shawarma Beirut admin settings. seed() turns the menu in js/data.js into the admin format the first time. */
+window.ADMIN = {
+  site: 'shawarmabeirut', name: 'Shawarma Beirut', color: '#C2281F', logo: '../img/logo.png', base: '../', siteUrl: '../',
+  badges: null,
+  seed: function () {
+    var SB = window.SB;
+    return {
+      cats: SB.categories.map(function (c) { return { id: c.id, en: c.en, ar: c.ar }; }),
+      menu: SB.menu.map(function (m) { return { id: m.id, cat: m.cat, name: { en: m.en[0], ar: m.ar[0] }, desc: { en: m.en[1] || '', ar: m.ar[1] || '' }, price: m.price == null ? null : m.price,
+        opts: m.opts ? m.opts.map(function (o) { return { en: o.en, ar: o.ar, price: o.price == null ? null : o.price }; }) : null, img: m.img || '', badge: '', best: !!m.best, hidden: false, soldout: false }; }),
+      offers: [],
+      info: { wa: SB.wa, phone: SB.phone, insta: SB.insta, announce: { on: false, en: '', ar: '' }, closed: { on: false, en: 'We’re closed today. See you tomorrow!', ar: 'مسكّرين اليوم. منشوفكن بكرا!' },
+        delivery: { en: '', ar: '' }, deliveryFee: SB.deliveryFee == null ? null : SB.deliveryFee,
+        branches: SB.branches.map(function (b) { return { id: b.id, name: b.name, open: b.hours.open, close: b.hours.close }; }) }
+    };
+  }
+};
+</script>
+<script src="admin.js"></script>
+</body>
+</html>

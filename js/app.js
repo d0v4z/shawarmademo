@@ -79,6 +79,7 @@
     return { day: m ? days.indexOf(m[1]) : 0, h: m ? (+m[2] % 24) + (+m[3]) / 60 : 12 };
   }
   function isOpen() {
+    if (D.closedToday) return false;
     const n = beirutNow(), H = branch().hours;
     return H.close > H.open ? n.h >= H.open && n.h < H.close : n.h >= H.open || n.h < H.close;
   }
@@ -105,6 +106,7 @@
   }
   function add(id) {
     const base = id, it = item(id);
+    if (it && it.soldout) return;
     if (it && it.opts) id = id + ":" + (sel[id] || 0);
     setQty(id, (cart[id] || 0) + 1);
     // cards re-render on every change, so animate the fresh buttons
@@ -172,16 +174,16 @@
   const RV = () => (painted ? "reveal in" : "reveal");
   function cardHTML(it, big) {
     const n = it[lang];
-    const s = sel[it.id] || 0, p = it.opts ? it.opts[s].price : it.price;
+    const s = it.opts && sel[it.id] < it.opts.length ? sel[it.id] : 0, p = it.opts ? it.opts[s].price : it.price;
     const price = p != null ? money(p) : `<em title="${t("price_tbc")}">$ —*</em>`;
     const opts = it.opts ? `<div class="opts" role="radiogroup">${it.opts.map((o, i) => `<button role="radio" aria-checked="${i === s}" class="${i === s ? "on" : ""}" data-opt="${it.id}:${i}">${o[lang]}</button>`).join("")}</div>` : "";
     const img = it.img ? `<div class="card-img"><img src="${it.img}" alt="${n[0]}" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>` : `<div class="card-img noimg"><img src="img/logo.png" alt="" class="ph-logo"></div>`;
-    return `<article class="card ${big ? "card-big" : ""} ${RV()}" data-id="${it.id}">
+    return `<article class="card ${big ? "card-big" : ""} ${it.soldout ? "so" : ""} ${RV()}" data-id="${it.id}">
       ${img}
       <div class="card-body">
         <h3>${n[0]}</h3><p>${n[1]}</p>${opts}
         <div class="card-foot"><b class="price">${price}</b>
-        <button class="add" data-add="${it.id}" aria-label="${t("add")} ${n[0]}"><i>+</i><span>${t("add")}</span></button></div>
+        ${it.soldout ? `<span class="soldout">${lang === "ar" ? "خلصت" : "Sold out"}</span>` : `<button class="add" data-add="${it.id}" aria-label="${t("add")} ${n[0]}"><i>+</i><span>${t("add")}</span></button>`}</div>
       </div></article>`;
   }
   function render() {
@@ -193,18 +195,19 @@
     if (menu) {
       menu.innerHTML = D.categories.map((c) => {
         const items = D.menu.filter((m) => m.cat === c.id);
+        if (!items.length) return "";
         return `<section class="cat" id="cat-${c.id}"><h2 class="cat-title ${RV()}"><span>${L(c)}</span><small>${items.length}</small></h2>
           <div class="grid">${items.map((m) => cardHTML(m)).join("")}</div></section>`;
       }).join("");
     }
     const tabs = $("#cat-tabs");
-    if (tabs) tabs.innerHTML = D.categories.map((c, i) => `<a href="#cat-${c.id}" class="${i ? "" : "on"}">${L(c)}</a>`).join("");
+    if (tabs) tabs.innerHTML = D.categories.filter((c) => D.menu.some((m) => m.cat === c.id)).map((c, i) => `<a href="#cat-${c.id}" class="${i ? "" : "on"}">${L(c)}</a>`).join("");
     // table menu (compact rows)
     const tm = $("#table-list");
     if (tm) {
       const pr = (p) => (p != null ? money(p) : "$ —*");
-      tm.innerHTML = D.categories.map((c) => `<section class="tcat ${RV()}"><h2>${L(c)}</h2>` + D.menu.filter((m) => m.cat === c.id).map((m) => `
-        <div class="trow"><div class="tname"><b>${m[lang][0]}</b><small>${m[lang][1]}</small></div>
+      tm.innerHTML = D.categories.filter((c) => D.menu.some((m) => m.cat === c.id)).map((c) => `<section class="tcat ${RV()}"><h2>${L(c)}</h2>` + D.menu.filter((m) => m.cat === c.id).map((m) => `
+        <div class="trow ${m.soldout ? "so" : ""}"><div class="tname"><b>${m[lang][0]}${m.soldout ? ` <em class="sotag">${lang === "ar" ? "خلصت" : "Sold out"}</em>` : ""}</b><small>${m[lang][1]}</small></div>
         ${m.opts ? `<ul class="tprices">${m.opts.map((o) => `<li><span>${o[lang]}</span><b>${pr(o.price)}</b></li>`).join("")}</ul>` : `<b class="tprice">${pr(m.price)}</b>`}</div>`).join("") + `</section>`).join("");
     }
     // branches
@@ -280,6 +283,7 @@
     const pv = $("#wa-preview"); if (pv) pv.textContent = count() ? buildMessage(formVals()) : "";
   }
   window.SBsync = syncLinks;
+  window.addEventListener("lv:data", () => { Object.keys(cart).forEach((k) => { if (!item(k)) delete cart[k]; }); render(); });
   document.addEventListener("click", (e) => {
     const so = e.target.closest("#send-order");
     if (so) {
