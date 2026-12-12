@@ -42,7 +42,7 @@ window.SB = {
         { en: "Markouk", ar: "مرقوق", price: 6.5 },
         { en: "Brown bread", ar: "خبز أسمر", price: 6.5 },
       ] },
-    { id: "beef-sand", cat: "sandwiches", best: true, img: "img/rolls.webp",
+    { id: "beef-sand", cat: "sandwiches", best: true, img: "img/beef-wrap.webp",
       en: ["Beef Shawarma", "Biwaz, tomatoes, pickles, tarator"],
       ar: ["شاورما لحمة", "بيواز، بندورة، كبيس، طراطور"],
       opts: [
@@ -53,7 +53,7 @@ window.SB = {
     { id: "sb-chicken", cat: "specialities", best: true, img: "img/subs.webp", price: 5.5,
       en: ["Shawarma Beirut Chicken", "Sub bread, chicken shawarma, signature sauce, garlic paste, fries, pickles, iceberg"],
       ar: ["شاورما بيروت دجاج", "خبز صب، شاورما دجاج، الصلصة الخاصة، توم، بطاطا، كبيس، خس"] },
-    { id: "sb-beef", cat: "specialities", img: "img/beef-wrap.webp", price: 7,
+    { id: "sb-beef", cat: "specialities", img: "img/hero-wrap.webp", price: 7,
       en: ["Shawarma Beirut Beef", "Arabic bread, beef shawarma, tarator, pomegranate molasses, pomegranate seeds, rocca, tomatoes, pickles"],
       ar: ["شاورما بيروت لحمة", "خبز عربي، شاورما لحمة، طراطور، دبس رمان، حب رمان، روكا، بندورة، كبيس"] },
     { id: "chk-sub", cat: "specialities", img: "img/sub-mayo.webp", price: 5.5,

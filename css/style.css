@@ -136,7 +136,7 @@ section.block{padding:90px 0;position:relative}
 
 /* spit story */
 .spit{--p:0;display:grid;grid-template-columns:80px 1fr;gap:10px 30px;max-width:900px;margin-inline:auto;position:relative}
-.spit-rod{grid-row:1/99;position:relative;justify-self:center;width:6px;border-radius:3px;background:var(--paper2)}
+.spit-rod{grid-row:1/5;position:relative;justify-self:center;width:6px;border-radius:3px;background:var(--paper2)}
 .spit-rod::after{content:"";position:absolute;inset:0;transform-origin:top;transform:scaleY(var(--p));background:linear-gradient(var(--gold),var(--ember));border-radius:3px}
 .step{padding:22px 0 46px;opacity:.35;transition:opacity .5s,transform .5s;transform:translateX(-8px)}
 [dir=rtl] .step{transform:translateX(8px)}
