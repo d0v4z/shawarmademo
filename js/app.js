@@ -347,3 +347,12 @@
   document.addEventListener("DOMContentLoaded", () => { applyLang(); intro(); onScroll(); });
   if (document.readyState !== "loading") { applyLang(); intro(); onScroll(); }
 })();
+
+/* Hide the floating WhatsApp button while the hero (which has its own order button) is on screen */
+(function () {
+  var h = document.querySelector("[data-hero]");
+  if (!h || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (e) {
+    document.body.classList.toggle("hero-on", e[0].intersectionRatio > 0.35);
+  }, { threshold: [0, 0.35, 0.6, 1] }).observe(h);
+})();
