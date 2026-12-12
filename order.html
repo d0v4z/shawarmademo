@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order | Shawarma Beirut</title>
+<meta name="claude:search" content="A demo restaurant website for a shawarma shop with a home page, full menu with prices, a WhatsApp order page and a QR table menu. White, black, green and red design with an English and Arabic switch. Visitors pick a branch, choose bread or size, add items and send the order on WhatsApp.">
+<meta name="description" content="Order Shawarma Beirut on WhatsApp: pick Gemmayze or Damour, delivery or pickup, and send your full order in one message.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Order | Shawarma Beirut">
+<meta property="og:description" content="Order Shawarma Beirut on WhatsApp: pick Gemmayze or Damour, delivery or pickup, and send your full order in one message.">
+<meta property="og:image" content="https://shawarmabeirutdemo.vercel.app/img/og.jpg">
+<meta property="og:url" content="https://shawarmabeirutdemo.vercel.app/order.html">
+<meta property="og:type" content="restaurant">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Shawarma Beirut","servesCuisine":"Lebanese, Shawarma","telephone":"+96176770008","priceRange":"$","sameAs":["https://www.instagram.com/shawarmabeirutlb/"],"address":[{"@type":"PostalAddress","streetAddress":"Goro Street, Gemmayze","addressLocality":"Beirut","addressCountry":"LB"},{"@type":"PostalAddress","streetAddress":"Damour Highway, Fenous Village, Medyar","addressLocality":"Damour","addressCountry":"LB"}]}</script>
+</head>
+<body>
+<div class="flag-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><div class="wrap">
+  <a href="index.html" class="logo" aria-label="Shawarma Beirut home"><img class="logo-img" src="img/logo.png" alt="Shawarma Beirut logo" width="30" height="44"><span><span data-en="Shawarma Beirut" data-ar="شاورما بيروت">Shawarma Beirut</span><small data-en="Taste that feels like Beirut" data-ar="طعمة متل بيروت">Taste that feels like Beirut</small></span></a>
+  <nav class="links"><a href="index.html" class="" data-en="Home" data-ar="الرئيسية">Home</a><a href="menu.html" class="" data-en="Menu" data-ar="المنيو">Menu</a><a href="order.html" class="on" data-en="Order" data-ar="اطلب">Order</a><a href="inhousemenu.html" class="" data-en="Table menu" data-ar="منيو الطاولة">Table menu</a></nav>
+  <div class="top-actions">
+    <button class="lang-btn" aria-label="Switch language">عربي</button>
+    <button class="cart-fab" data-open-cart aria-label="Open order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="lbl" data-t="cart">Your order</span><span data-count hidden>0</span></button>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  </div>
+</div></header>
+<div class="mnav" id="mnav">
+  <nav><a href="index.html" class="" style="--i:0"><span data-en="Home" data-ar="الرئيسية">Home</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="menu.html" class="" style="--i:1"><span data-en="Menu" data-ar="المنيو">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="order.html" class="on" style="--i:2"><span data-en="Order" data-ar="اطلب">Order</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="inhousemenu.html" class="" style="--i:3"><span data-en="Table menu" data-ar="منيو الطاولة">Table menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+  <div class="mnav-foot">
+    <a href="order.html" class="btn btn-wa"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span data-en="Order on WhatsApp" data-ar="اطلب عالواتساب">Order on WhatsApp</span></a>
+    <div class="mnav-row"><button class="lang-btn" aria-label="Switch language">عربي</button><a href="https://www.instagram.com/shawarmabeirutlb/" target="_blank" rel="noopener">@shawarmabeirutlb</a></div>
+    <p><span data-en="Gemmayze · Damour Highway" data-ar="الجميزة · أوتوستراد الدامور">Gemmayze · Damour Highway</span></p>
+  </div>
+</div>
+<main><div class="wrap">
+  <section class="page-hero"><h1><span data-en="Your order" data-ar="طلبك">Your order</span></h1><p><span data-en="Pick a branch, check your items, and send it all in one WhatsApp message." data-ar="اختار الفرع، راجع طلبك، وابعت كلشي برسالة واتساب وحدة.">Pick a branch, check your items, and send it all in one WhatsApp message.</span></p></section>
+  <div class="order-grid">
+    <div>
+      <div class="panel"><h2 data-t="branch">Branch</h2><div class="branches" data-branches></div>
+        <p class="note" style="margin-top:12px"><span data-en="Hours today:" data-ar="الدوام اليوم:">Hours today:</span> <b data-hours></b> · <span data-status class="status" style="padding:4px 10px"></span></p>
+        <div style="margin-top:16px" class="modes" data-modes></div></div>
+      <form class="panel" id="order-form" novalidate>
+        <h2><span data-en="Your details" data-ar="معلوماتك">Your details</span></h2>
+        <div class="two"><div class="field"><label for="f-name" data-t="name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-phone" data-t="phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div></div>
+        <div class="delivery-only"><div class="field"><label for="f-area" data-t="area">Area</label><input id="f-area" name="area" autocomplete="address-level2"></div>
+        <div class="field"><label for="f-address" data-t="address">Address</label><input id="f-address" name="address" autocomplete="street-address"></div></div>
+        <div class="field"><label for="f-notes" data-t="notes">Notes</label><textarea id="f-notes" name="notes" rows="2"></textarea></div>
+        <p id="form-msg" role="status"></p>
+        <a class="btn btn-wa" id="send-order" href="#" target="_blank" rel="noopener" data-need-cart style="width:100%;justify-content:center"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span data-t="send_wa">Send order on WhatsApp</span></a>
+        <div class="reassure"><div data-t="cod">Cash on delivery</div><div data-t="fee_tbc">Delivery fee confirmed by the branch</div><div><span data-en="The branch replies on WhatsApp to confirm your order and timing." data-ar="الفرع بيرد عالواتساب ليأكد الطلب والوقت.">The branch replies on WhatsApp to confirm your order and timing.</span></div></div>
+      </form>
+    </div>
+    <aside class="panel summary">
+      <h2 data-t="cart">Your order</h2>
+      <div data-lines></div>
+      <div class="totrow" style="margin-top:14px"><span data-t="total">Total</span><b data-total>—</b></div>
+      <a href="menu.html" class="btn btn-ghost" style="margin-top:14px"><span data-en="Add more items" data-ar="زيد أصناف">Add more items</span></a>
+      <p class="note" style="margin-top:16px"><span data-en="This is the message the branch receives:" data-ar="هيدي الرسالة يلي بتوصل للفرع:">This is the message the branch receives:</span></p>
+      <div class="preview" id="wa-preview"></div>
+    </aside>
+  </div>
+</div></main>
+<footer><div class="wrap">
+  <div><img class="logo-img" src="img/logo.png" alt="" width="30" height="44" style="margin-bottom:10px">
+    <div><span data-en="Taste that feels like Beirut." data-ar="طعمة متل بيروت.">Taste that feels like Beirut.</span></div>
+    <div class="note"><span data-en="Damour Highway, Fenous Village · Gemmayze, Goro Street" data-ar="أوتوستراد الدامور، فينوس فيلادج · الجميزة، شارع غورو">Damour Highway, Fenous Village · Gemmayze, Goro Street</span></div></div>
+  <div style="display:grid;gap:8px">
+    <a data-call href="tel:+96176770008">+961 76 770 008</a>
+    <a href="https://www.instagram.com/shawarmabeirutlb/" target="_blank" rel="noopener">Instagram @shawarmabeirutlb</a>
+    <a data-mapl href="#" target="_blank" rel="noopener" data-en="Directions" data-ar="الاتجاهات">Directions</a>
+  </div>
+  <div class="note" style="max-width:320px"><span data-en="Demo by Yalla Website. Prices from the current online menu; items marked * are to confirm." data-ar="نسخة تجريبية من Yalla Website. الأسعار من المنيو الحالي، والمعلّم بـ * للتأكيد.">Demo by Yalla Website. Prices from the current online menu; items marked * are to confirm.</span></div>
+</div></footer>
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Order on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body></html>
