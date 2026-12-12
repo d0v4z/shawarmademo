@@ -340,8 +340,10 @@
     if (!el) return document.body.classList.add("ready");
     if (reduce || sessionStorage.getItem("sb_intro")) { el.remove(); document.body.classList.add("ready"); return; }
     sessionStorage.setItem("sb_intro", "1");
-    setTimeout(() => { el.classList.add("out"); document.body.classList.add("ready"); }, 1700);
-    setTimeout(() => el.remove(), 2600);
+    let done = false;
+    const finish = () => { if (done) return; done = true; el.classList.add("out"); document.body.classList.add("ready"); setTimeout(() => el.remove(), 700); };
+    setTimeout(finish, 1250);
+    setTimeout(finish, 2500);
   }
 
   document.addEventListener("DOMContentLoaded", () => { applyLang(); intro(); onScroll(); });
