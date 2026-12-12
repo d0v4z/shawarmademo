@@ -438,3 +438,6 @@ body.drawer-on .scrim{opacity:1;pointer-events:auto}
   .promo-img{max-width:320px}
   .shop{grid-template-columns:1fr}
 }
+
+/* the menu has its own WhatsApp button, so hide the floating one while it is open */
+body.nav-on .wa-float,body.drawer-on .wa-float{opacity:0;pointer-events:none}
