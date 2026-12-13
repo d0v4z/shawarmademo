@@ -55,7 +55,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 90px}
 .it .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .nm span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .pr{font-weight:800;white-space:nowrap}
-.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-inline-end:4px;background:#f5f5f4;color:#57534e}
+.it .nm .chip,.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-inline-end:4px;background:#f5f5f4;color:#57534e}
 .chip.so{background:#fee2e2;color:var(--bad)}.chip.hid{background:#e7e5e4}.chip.best{background:#fef3c7;color:#92400e}.chip.on{background:#dcfce7;color:var(--good)}
 .it .act{display:flex;gap:4px;align-items:center}
 .mv{display:flex;flex-direction:column;gap:2px}

@@ -285,9 +285,10 @@
   function info() {
     const m = $('#main'), I = S.data.info;
     I.announce = I.announce || { on: false, en: '', ar: '' }; I.closed = I.closed || { on: false, en: '', ar: '' }; I.delivery = I.delivery || { en: '', ar: '' };
+    const one = !(I.branches && I.branches.some(b => 'phone' in b));
     m.innerHTML = `<div class="card sec"><h4>Contact</h4>
-        <div class="grid2"><label class="f">WhatsApp number <small>with country code, digits only, e.g. 96181370036</small><input id="wa" inputmode="numeric" value="${esc(I.wa)}"></label>
-        <label class="f">Phone shown on the site<input id="ph" value="${esc(I.phone)}"></label></div>
+        ${one ? `<div class="grid2"><label class="f">WhatsApp number <small>with country code, digits only, e.g. 96181370036</small><input id="wa" inputmode="numeric" value="${esc(I.wa)}"></label>
+        <label class="f">Phone shown on the site<input id="ph" value="${esc(I.phone)}"></label></div>` : ''}
         <label class="f">Instagram username <small>without @</small><input id="ig" value="${esc(I.insta)}"></label></div>
       <div class="card sec"><div class="tg" style="padding:0"><div><h4>Announcement</h4><small class="mute">A short message at the top of the site, like “New: Lotus waffle” or “Open till 2 AM this weekend”.</small></div>${sw('an', I.announce.on)}</div>
         <div class="grid2"><input id="ane" value="${esc(I.announce.en)}" placeholder="English"><input id="ana" dir="rtl" value="${esc(I.announce.ar)}" placeholder="عربي"></div></div>
@@ -296,16 +297,21 @@
       <div class="card sec"><h4>Delivery</h4>
         ${'deliveryFee' in I ? `<label class="f">Delivery fee (USD) <small>leave empty if it depends on the area</small><input id="df" type="number" step="0.25" min="0" value="${I.deliveryFee ?? ''}"></label>` : ''}
         <label class="f">Delivery note <small>areas, timing, minimum order…</small></label><div class="grid2"><input id="dne" value="${esc(I.delivery.en)}" placeholder="We deliver all over Beirut in 30–45 min"><input id="dna" dir="rtl" value="${esc(I.delivery.ar)}" placeholder="عربي"></div></div>
-      ${I.branches ? `<div class="card sec"><h4>Opening hours</h4>${I.branches.map((b, i) => `<div class="hours"><b>${esc(b.name.en)}</b>
-        <select data-bo="${i}">${hrs(b.open)}</select><select data-bc="${i}">${hrs(b.close)}</select></div>`).join('')}<small class="mute">Open time · Close time. The “Open now” label on the site uses these.</small></div>` : ''}
+      ${I.branches && I.branches.some(b => 'phone' in b) ? `<div class="card sec"><h4>Branch phone / WhatsApp</h4>${I.branches.map((b, i) => 'phone' in b ? `<label class="f">${esc(b.name.en)}<input data-bp="${i}" inputmode="tel" value="${esc(b.phone)}"></label>` : '').join('')}<small class="mute">Used for the call buttons and WhatsApp orders of each branch.</small></div>` : ''}
+      ${I.branches && I.branches.some(b => 'open' in b) ? `<div class="card sec"><h4>Opening hours</h4>${I.branches.map((b, i) => 'open' in b ? `<div class="hours"><b>${esc(b.name.en)}</b>
+        <select data-bo="${i}">${hrs(b.open)}</select><select data-bc="${i}">${hrs(b.close)}</select></div>` : '').join('')}<small class="mute">Open time · Close time. The “Open now” label on the site uses these.</small></div>` : ''}
       <button class="btn pri" id="isv">Save shop info</button>`;
     $('#isv').onclick = () => {
-      I.wa = $('#wa').value.replace(/\D/g, ''); I.phone = $('#ph').value.trim(); I.insta = $('#ig').value.trim().replace(/^@/, '');
+      if ($('#wa')) { I.wa = $('#wa').value.replace(/\D/g, ''); I.phone = $('#ph').value.trim(); }
+      I.insta = $('#ig').value.trim().replace(/^@/, '');
       I.announce = { on: $('#an').checked, en: $('#ane').value.trim(), ar: $('#ana').value.trim() };
       I.closed = { on: $('#cl').checked, en: $('#cle').value.trim(), ar: $('#cla').value.trim() };
       I.delivery = { en: $('#dne').value.trim(), ar: $('#dna').value.trim() };
       if ($('#df')) I.deliveryFee = $('#df').value === '' ? null : +$('#df').value;
-      if (I.branches) I.branches.forEach((b, i) => { b.open = +$(`[data-bo="${i}"]`).value; b.close = +$(`[data-bc="${i}"]`).value; });
+      if (I.branches) I.branches.forEach((b, i) => {
+        const o = $(`[data-bo="${i}"]`), c = $(`[data-bc="${i}"]`), p = $(`[data-bp="${i}"]`);
+        if (o) b.open = +o.value; if (c) b.close = +c.value; if (p) b.phone = p.value.trim();
+      });
       save('info');
     };
   }

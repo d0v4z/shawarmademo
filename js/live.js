@@ -38,6 +38,26 @@
       if ('deliveryFee' in I) SB.deliveryFee = I.deliveryFee;
       if (I.branches) I.branches.forEach(function (b) { var x = SB.branches.find(function (y) { return y.id === b.id; }); if (x) { x.hours.open = +b.open; x.hours.close = +b.close; x.hours.confirmed = true; } });
       SB.closedToday = !!(I.closed && I.closed.on);
+    },
+    opale: function (d) {
+      var O = window.OPALE; if (!O) return;
+      if (d.cats) O.cats = d.cats.map(function (c) { return { id: c.id, en: c.en, ar: c.ar || c.en }; });
+      if (d.menu) O.items = d.menu.filter(function (p) { return !p.hidden; }).map(function (p) {
+        var m = /^img\/(.+)\.webp$/.exec(p.img || '');
+        var o = { id: p.id, cat: p.cat, img: m ? m[1] : (p.img || ''), best: p.best ? 1 : 0, soldout: !!p.soldout, dine: p.badge === 'dine' ? 1 : 0, isNew: p.badge === 'new',
+          en: [p.name.en, p.desc.en || ''], ar: [p.name.ar || p.name.en, p.desc.ar || p.desc.en || ''] };
+        if (p.opts && p.opts.length) o.opts = p.opts.map(function (x) { return { en: x.en, ar: x.ar || x.en, price: x.price == null || x.price === '' ? null : +x.price }; });
+        else o.p = p.price == null || p.price === '' ? null : +p.price;
+        return o;
+      });
+      var I = d.info || {};
+      if (I.branches) I.branches.forEach(function (b) {
+        var ph = O.phones[b.id]; if (!ph || !b.phone) return;
+        var dg = String(b.phone).replace(/\D/g, ''); if (dg.length <= 8) dg = '961' + dg;
+        ph.show = b.phone; ph.wa = dg; ph.tel = '+' + dg;
+      });
+      if (I.insta) O.insta = I.insta;
+      O.closedToday = !!(I.closed && I.closed.on);
     }
   };
 
@@ -71,15 +91,15 @@
   function tx(o) { var l = lang(); return (o && (o[l] || o.en)) || ''; }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return '$' + (+n).toFixed(+n % 1 ? 2 : 0); }
-  function waNum() { return SITE === 'crepedor' ? window.CD.WA : window.SB.wa; }
+  function waNum() { return SITE === 'crepedor' ? window.CD.WA : SITE === 'opale' ? window.OPALE.phones.kaslik.wa : window.SB.wa; }
   function itemOk(id) {
-    var list = SITE === 'crepedor' ? window.CD.ITEMS : window.SB.menu;
+    var list = SITE === 'crepedor' ? window.CD.ITEMS : SITE === 'opale' ? window.OPALE.items : window.SB.menu;
     var it = list && list.find(function (x) { return x.id === id; });
     return it && !it.soldout && !it.opts;
   }
   function offerCard(o) {
     var l = lang(), t = T[l], price = o.price != null && o.price !== '' ? '<b>' + money(o.price) + '</b>' : '', old = o.old ? '<s>' + money(o.old) + '</s>' : '';
-    var btn = o.item && itemOk(o.item)
+    var btn = LIVE.offerBtn ? LIVE.offerBtn(o, t) : o.item && itemOk(o.item)
       ? '<button class="add lv-add" data-add="' + esc(o.item) + '"><span>+ ' + t.add + '</span></button>'
       : '<a class="lv-wa" target="_blank" rel="noopener" href="https://wa.me/' + waNum() + '?text=' + encodeURIComponent(t.hi + (o.title.en || '')) + '">' + t.get + '</a>';
     var ends = o.ends ? '<small class="lv-end">' + t.until + ' ' + new Date(o.ends + 'T12:00:00').toLocaleDateString(l === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'short' }) + '</small>' : '';
@@ -89,6 +109,7 @@
   }
   function paint() {
     var I = LIVE.info || {};
+    if (LIVE.ready) document.querySelectorAll('[data-lv-fallback]').forEach(function (el) { el.hidden = true; });
     document.querySelectorAll('[data-lv-offers]').forEach(function (sec) {
       var list = sec.querySelector('[data-lv-list]');
       sec.hidden = !LIVE.offers.length;
